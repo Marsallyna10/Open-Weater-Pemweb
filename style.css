@@ -1,0 +1,494 @@
+/*
+ * style.css
+ * Tema: Mobile-First, Variabel CSS untuk Dark/Light Mode
+ * Fokus: Responsif, Aksesibilitas, dan Performa.
+ */
+
+/* 1. Global Reset & Typography */
+:root {
+    /* Variabel Warna Light Mode (Default) */
+    --color-primary: #3498db;
+    --color-secondary: #2ecc71;
+    --color-text: #2c3e50;
+    --color-text-light: #f8f9fa;
+    --color-bg: #ecf0f1;
+    --color-card-bg: #ffffff;
+    --color-border: #bdc3c7;
+    --color-shadow: rgba(0, 0, 0, 0.1);
+
+    /* Variabel Ukuran & Jarak */
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --border-radius: 12px;
+
+    /* Transisi Halus */
+    --transition-duration: 0.3s;
+}
+
+/* Dark Mode Overrides (FR-5) */
+body.dark-mode {
+    --color-primary: #8e44ad; /* Ungu lebih dalam */
+    --color-secondary: #27ae60;
+    --color-text: #ecf0f1;
+    --color-text-light: #1e272e;
+    --color-bg: #1e272e;
+    --color-card-bg: #2f3640;
+    --color-border: #485460;
+    --color-shadow: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    transition: background-color var(--transition-duration), color var(--transition-duration);
+}
+
+/* Aksesibilitas: Kelas untuk elemen yang disembunyikan dari visual tapi tidak dari screen reader */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0,0,0,0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* 2. Layout Dasar */
+.container {
+    padding: var(--space-md);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 3. Header & Navigasi */
+.app-header {
+    background-color: var(--color-card-bg);
+    box-shadow: 0 2px 4px var(--color-shadow);
+    padding: var(--space-md) var(--space-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+}
+
+.settings-nav {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.setting-btn {
+    /* Sentuhan ramah (>=44px) - Non-Fungsional */
+    min-width: 44px;
+    min-height: 44px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: var(--space-sm);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color var(--transition-duration), border-color var(--transition-duration);
+}
+
+.setting-btn:hover, .setting-btn:focus {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    border-color: var(--color-primary);
+    outline: none;
+}
+
+/* 4. Bagian Pencarian (FR-2) */
+.search-section {
+    margin: var(--space-lg) 0;
+}
+
+.search-input-group {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+#city-input {
+    flex-grow: 1;
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    background-color: var(--color-card-bg);
+    color: var(--color-text);
+    transition: border-color var(--transition-duration);
+}
+
+#city-input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.3);
+}
+
+.search-btn {
+    min-width: 44px;
+    min-height: 44px;
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: var(--space-sm);
+    transition: background-color var(--transition-duration);
+}
+
+.search-btn:hover {
+    background-color: #2980b9;
+}
+
+/* Autocomplete Dropdown (FR-2) */
+.autocomplete-dropdown {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-sm);
+    background-color: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: 0 4px 6px var(--color-shadow);
+    z-index: 50;
+    position: absolute;
+    width: calc(100% - 2 * var(--space-md)); /* Lebar sesuai input pada mobile */
+}
+
+.autocomplete-dropdown li {
+    padding: var(--space-sm) var(--space-md);
+    cursor: pointer;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.autocomplete-dropdown li:last-child {
+    border-bottom: none;
+}
+
+.autocomplete-dropdown li:hover, .autocomplete-dropdown li.selected {
+    background-color: var(--color-bg);
+    color: var(--color-primary);
+}
+
+/* Riwayat Pencarian & Favorit (FR-4) */
+.search-history, .favorite-cities {
+    margin-top: var(--space-md);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.history-item, .favorite-item {
+    background-color: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color var(--transition-duration);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.history-item:hover, .favorite-item:hover {
+    background-color: var(--color-bg);
+}
+
+.remove-fav-btn {
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    cursor: pointer;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+/* 5. Kartu Cuaca (FR-1) */
+.weather-card {
+    background-color: var(--color-card-bg);
+    border-radius: var(--border-radius);
+    padding: var(--space-lg);
+    box-shadow: 0 4px 8px var(--color-shadow);
+    margin-bottom: var(--space-lg);
+}
+
+/* Cuaca Saat Ini */
+.current-weather {
+    display: grid;
+    gap: var(--space-md);
+    grid-template-areas:
+        "city city"
+        "temp icon"
+        "details details";
+}
+
+.current-weather h3 {
+    grid-area: city;
+    font-size: 1.8rem;
+    margin-bottom: var(--space-sm);
+    color: var(--color-primary);
+}
+
+.current-weather .temp-main {
+    grid-area: temp;
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.current-weather .weather-icon {
+    grid-area: icon;
+    text-align: right;
+}
+
+.current-weather .weather-icon img {
+    width: 100px;
+    height: 100px;
+}
+
+.current-weather .weather-details {
+    grid-area: details;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-md);
+    margin-top: var(--space-sm);
+}
+
+.detail-item {
+    font-size: 0.9rem;
+}
+
+.detail-item strong {
+    display: block;
+    font-size: 1.2rem;
+    color: var(--color-primary);
+}
+
+/* 6. Ramalan 5 Hari (FR-3) */
+.section-title {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-md);
+    color: var(--color-text);
+}
+
+.forecast-grid {
+    display: grid;
+    /* Mobile-First: Default 1 kolom */
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+}
+
+.forecast-day {
+    background-color: var(--color-card-bg);
+    border-radius: var(--border-radius);
+    padding: var(--space-md);
+    text-align: center;
+    box-shadow: 0 2px 4px var(--color-shadow);
+    transition: transform 0.2s;
+}
+
+.forecast-day:hover {
+    transform: translateY(-3px);
+}
+
+.forecast-day h4 {
+    color: var(--color-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.forecast-day img {
+    width: 60px;
+    height: 60px;
+    margin: var(--space-sm) 0;
+}
+
+.temp-range {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* 7. Ramalan Per Jam (Bonus) */
+.hourly-forecast-scroll {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: var(--space-sm); /* Untuk scrollbar */
+}
+
+.hourly-forecast-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.hourly-forecast-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: 10px;
+}
+
+.hourly-item {
+    display: inline-block;
+    width: 100px; /* Lebar tetap untuk setiap item */
+    padding: var(--space-md) var(--space-sm);
+    margin-right: var(--space-sm);
+    background-color: var(--color-card-bg);
+    border-radius: var(--border-radius);
+    text-align: center;
+    box-shadow: 0 1px 3px var(--color-shadow);
+}
+
+.hourly-item:last-child {
+    margin-right: 0;
+}
+
+/* 8. Status & Notifikasi (FR-5, Non-Fungsional) */
+.status-message {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    padding: var(--space-md);
+    border-radius: var(--border-radius);
+    text-align: center;
+    margin: var(--space-lg) 0;
+    display: none; /* Default tersembunyi */
+}
+
+.status-message.error {
+    background-color: #e74c3c; /* Merah untuk error */
+}
+
+.loading-state {
+    text-align: center;
+    padding: var(--space-lg);
+    font-style: italic;
+    color: var(--color-border);
+    /* Animasi loading sederhana (Non-Fungsional) */
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+/* 9. Footer */
+.app-footer {
+    text-align: center;
+    padding: var(--space-lg);
+    font-size: 0.8rem;
+    color: var(--color-border);
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-lg);
+}
+
+.app-footer a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* 10. MEDIA QUERIES (Responsif - Non-Fungsional) */
+
+/* Tablet (>= 600px) */
+@media (min-width: 600px) {
+    .container {
+        padding: var(--space-lg);
+    }
+    
+    .current-weather {
+        /* Susunan lebih kompleks */
+        grid-template-columns: 2fr 1fr;
+        grid-template-areas:
+            "city icon"
+            "temp icon"
+            "details details";
+    }
+
+    .current-weather .temp-main {
+        font-size: 5rem;
+    }
+    
+    .current-weather .weather-details {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-md);
+    }
+
+    .forecast-grid {
+        /* Tablet: 3 kolom */
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .autocomplete-dropdown {
+        /* Sesuaikan lebar dropdown di resolusi yang lebih besar */
+        width: 350px; 
+        max-width: calc(100% - 2 * var(--space-lg));
+    }
+}
+
+/* Desktop (>= 992px) */
+@media (min-width: 992px) {
+    .container {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        grid-template-areas:
+            "search current"
+            "search details"
+            "forecast forecast"
+            "hourly hourly";
+        gap: var(--space-lg);
+    }
+
+    .search-section {
+        grid-area: search;
+        /* Sticky sidebar */
+        position: sticky;
+        top: 80px; 
+        height: fit-content;
+    }
+    
+    #current-weather {
+        grid-area: current;
+    }
+
+    #additional-details {
+        grid-area: details;
+    }
+
+    #forecast-section {
+        grid-area: forecast;
+    }
+    
+    #hourly-forecast-section {
+        grid-area: hourly;
+    }
+
+    .forecast-grid {
+        /* Desktop: 5 kolom */
+        grid-template-columns: repeat(5, 1fr);
+    }
+}

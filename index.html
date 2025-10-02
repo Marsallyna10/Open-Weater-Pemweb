@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Cuaca UNJ - Pemrograman Web</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#3498db" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1e272e" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+    <header class="app-header">
+        <h1 class="logo" aria-label="Weather Dashboard UNJ">Weather Dashboard</h1>
+        <nav class="settings-nav" aria-label="Pengaturan Aplikasi">
+            <button id="theme-toggle" class="setting-btn" aria-label="Ganti Tema Gelap/Terang" title="Tema Gelap/Terang">
+                <span class="icon-moon" aria-hidden="true">🌙</span>
+            </button>
+            <button id="unit-toggle" class="setting-btn" aria-label="Ganti Satuan Suhu Celsius/Fahrenheit" title="Satuan Suhu C/F">
+                <span id="current-unit" aria-hidden="true">°C</span>/°F
+            </button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="search-section" aria-labelledby="search-heading">
+            <h2 id="search-heading" class="visually-hidden">Pencarian Kota Cuaca</h2>
+            <form id="search-form" role="search">
+                <div class="search-input-group">
+                    <input type="search" id="city-input" placeholder="Cari kota..." aria-label="Masukkan nama kota" required>
+                    <button type="submit" class="search-btn" aria-label="Cari Cuaca">🔍</button>
+                </div>
+                <ul id="autocomplete-list" class="autocomplete-dropdown" role="listbox" aria-label="Saran Kota"></ul>
+            </form>
+            <div id="search-history" class="search-history" aria-live="polite">
+                </div>
+            <div id="favorite-cities" class="favorite-cities" aria-live="polite">
+                </div>
+        </section>
+
+        <div id="status-message" class="status-message" role="alert" aria-live="assertive">
+            </div>
+        
+        <article id="current-weather" class="weather-card current-weather" aria-live="polite">
+            <h2 class="visually-hidden">Cuaca Saat Ini</h2>
+            <div class="loading-state">Mengambil data cuaca...</div>
+        </article>
+
+        <section id="additional-details" class="additional-details">
+            <h2 class="section-title">Detail Cuaca Lainnya</h2>
+            <div class="detail-grid">
+                </div>
+        </section>
+
+        <section id="forecast-section" class="forecast-section" aria-labelledby="forecast-heading">
+            <h2 id="forecast-heading" class="section-title">Ramalan 5 Hari ke Depan</h2>
+            <div id="forecast-grid" class="forecast-grid">
+                <div class="loading-state">Memuat ramalan...</div>
+            </div>
+        </section>
+        
+        <section id="hourly-forecast-section" class="hourly-forecast-section" aria-labelledby="hourly-heading">
+            <h2 id="hourly-heading" class="section-title">Ramalan Per Jam</h2>
+            <div id="hourly-forecast-scroll" class="hourly-forecast-scroll">
+                <div class="loading-state">Memuat ramalan per jam...</div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="app-footer">
+        <p>Didukung oleh <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeatherMap API</a> &amp; Dibuat untuk Tugas Pemrograman Web - Marsallyna</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
